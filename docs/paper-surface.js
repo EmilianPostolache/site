@@ -47,6 +47,40 @@
   </defs>`;
   document.body.prepend(definitions);
   root.classList.add('print-finish');
+
+  // Temporarily bypass the SVG ink filter on elements intersecting an active text selection
+  // so the browser's selection highlight does not blur glyphs inside SourceGraphic.
+  const inkSelector = [
+    '.hero h1', 'h2', '.email-link',
+    '.document-subtitle', '.abstract-title', '.hero-intro',
+    '.section-lede', '.paper-content h3', '.paper-content > p:not(.authors)',
+    '.experience-aside h3', '.experience-aside p',
+    '.timeline-row h3', '.timeline-row p', '.earlier-experience summary',
+    '.about-copy > p', '.about-details h3', '.education-list dt', '.service-list li',
+    '.contact-section p',
+    '.site-header nav a', '.research-focus', '.current-role > span',
+    '.section-heading > .text-link', '.filters button', '#research-count',
+    '.paper-year', '.paper-content .authors', '.paper-links a', '.research-note',
+    '.experience-aside .small-label', '.timeline-date',
+    '.education-list dd', '.social-links a', '.contact-links > .text-link',
+    '.site-footer'
+  ].join(',');
+  let selectingNodes = [];
+  function syncSelectionInk() {
+    for (const el of selectingNodes) el.classList.remove('ink-selecting');
+    selectingNodes = [];
+    const sel = window.getSelection?.();
+    if (!sel || sel.isCollapsed || !sel.rangeCount) return;
+    const ranges = [];
+    for (let i = 0; i < sel.rangeCount; i++) ranges.push(sel.getRangeAt(i));
+    for (const el of document.querySelectorAll(inkSelector)) {
+      if (ranges.some(r => r.intersectsNode(el))) {
+        el.classList.add('ink-selecting');
+        selectingNodes.push(el);
+      }
+    }
+  }
+  document.addEventListener('selectionchange', syncSelectionInk);
   const canvas = document.createElement('canvas');
   const surface = document.createElement('div');
   surface.className = 'paper-surface';
