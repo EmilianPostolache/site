@@ -48,39 +48,41 @@
   document.body.prepend(definitions);
   root.classList.add('print-finish');
 
-  // Temporarily bypass the SVG ink filter on elements intersecting an active text selection
-  // so the browser's selection highlight does not blur glyphs inside SourceGraphic.
-  const inkSelector = [
-    '.hero h1', 'h2', '.email-link',
-    '.document-subtitle', '.abstract-title', '.hero-intro',
-    '.section-lede', '.paper-content h3', '.paper-content > p:not(.authors)',
-    '.experience-aside h3', '.experience-aside p',
-    '.timeline-row h3', '.timeline-row p', '.earlier-experience summary',
-    '.about-copy > p', '.about-details h3', '.education-list dt', '.service-list li',
-    '.contact-section p',
-    '.site-header nav a', '.research-focus', '.current-role > span',
-    '.section-heading > .text-link', '.filters button', '#research-count',
-    '.paper-year', '.paper-content .authors', '.paper-links a', '.research-note',
-    '.experience-aside .small-label', '.timeline-date',
-    '.education-list dd', '.social-links a', '.contact-links > .text-link',
-    '.site-footer'
-  ].join(',');
-  let selectingNodes = [];
-  function syncSelectionInk() {
-    for (const el of selectingNodes) el.classList.remove('ink-selecting');
-    selectingNodes = [];
+  // Render selection highlights on a separate overlay so native ::selection
+  // never enters SourceGraphic (keeps the ink shader active and sharp while selecting).
+  const selLayer = document.createElement('div');
+  selLayer.className = 'ink-selection-layer';
+  selLayer.setAttribute('aria-hidden', 'true');
+  document.body.append(selLayer);
+  let selFrame = 0;
+  function renderSelection() {
+    selFrame = 0;
+    selLayer.textContent = '';
     const sel = window.getSelection?.();
     if (!sel || sel.isCollapsed || !sel.rangeCount) return;
-    const ranges = [];
-    for (let i = 0; i < sel.rangeCount; i++) ranges.push(sel.getRangeAt(i));
-    for (const el of document.querySelectorAll(inkSelector)) {
-      if (ranges.some(r => r.intersectsNode(el))) {
-        el.classList.add('ink-selecting');
-        selectingNodes.push(el);
+    // Measure relative to the overlay itself so collapsed body margins (e.g. .site-header margin-top)
+    // never shift the highlight vertically below the text.
+    const origin = selLayer.getBoundingClientRect();
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < sel.rangeCount; i++) {
+      for (const r of sel.getRangeAt(i).getClientRects()) {
+        if (r.width < 0.5 || r.height < 0.5) continue;
+        const box = document.createElement('span');
+        box.className = 'ink-selection-rect';
+        box.style.left = `${r.left - origin.left}px`;
+        box.style.top = `${r.top - origin.top}px`;
+        box.style.width = `${r.width}px`;
+        box.style.height = `${r.height}px`;
+        frag.append(box);
       }
     }
+    selLayer.append(frag);
   }
-  document.addEventListener('selectionchange', syncSelectionInk);
+  function scheduleSelection() {
+    if (!selFrame) selFrame = requestAnimationFrame(renderSelection);
+  }
+  document.addEventListener('selectionchange', scheduleSelection);
+  window.addEventListener('resize', scheduleSelection, { passive: true });
   const canvas = document.createElement('canvas');
   const surface = document.createElement('div');
   surface.className = 'paper-surface';
