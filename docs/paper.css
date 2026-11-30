@@ -247,6 +247,7 @@ body{position:relative;isolation:isolate;background-image:radial-gradient(ellips
  :root[data-theme="dark"] .ink-selection-layer{opacity:.28}
  .ink-selection-rect{position:absolute;background:#863d3d;border-radius:1px}
  :root[data-theme="dark"] .ink-selection-rect{background:#dea69b}
+ .print-finish [data-printing]{filter:none!important}
 }
 
 /* The trial serif omits the mathematical asterisk used for the affiliation. */
