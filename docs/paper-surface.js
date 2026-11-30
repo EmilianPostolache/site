@@ -15,33 +15,42 @@
       <feDisplacementMap in="SourceGraphic" in2="rule-tooth" scale="0.32" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
     <filter id="printed-ink-display" x="-4%" y="-14%" width="108%" height="128%" color-interpolation-filters="sRGB">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="0.52" result="spread"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="0.55" result="spread"/>
       <feTurbulence type="fractalNoise" baseFrequency="0.032 0.032" numOctaves="2" seed="7" result="macro"/>
       <feDisplacementMap in="spread" in2="macro" scale="1.15" xChannelSelector="R" yChannelSelector="G" result="m1"/>
       <feTurbulence type="fractalNoise" baseFrequency="0.28 0.28" numOctaves="3" seed="19" result="micro"/>
       <feDisplacementMap in="m1" in2="micro" scale="0.68" xChannelSelector="R" yChannelSelector="G" result="m2"/>
-      <feComponentTransfer in="m2">
-        <feFuncA type="linear" slope="10" intercept="-4.35"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.016 0.020" numOctaves="2" seed="41" result="weightNoise"/>
+      <feColorMatrix in="weightNoise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="weightAlpha"/>
+      <feComposite in="m2" in2="weightAlpha" operator="arithmetic" k1="0" k2="1" k3="0.28" k4="0" result="weighted"/>
+      <feComponentTransfer in="weighted">
+        <feFuncA type="linear" slope="10" intercept="-5.75"/>
       </feComponentTransfer>
     </filter>
     <filter id="printed-ink-body" x="-3%" y="-12%" width="106%" height="124%" color-interpolation-filters="sRGB">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="0.30" result="spread"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="0.33" result="spread"/>
       <feTurbulence type="fractalNoise" baseFrequency="0.05 0.05" numOctaves="2" seed="11" result="macro"/>
       <feDisplacementMap in="spread" in2="macro" scale="0.52" xChannelSelector="R" yChannelSelector="G" result="m1"/>
       <feTurbulence type="fractalNoise" baseFrequency="0.42 0.42" numOctaves="3" seed="23" result="micro"/>
       <feDisplacementMap in="m1" in2="micro" scale="0.36" xChannelSelector="R" yChannelSelector="G" result="m2"/>
-      <feComponentTransfer in="m2">
-        <feFuncA type="linear" slope="11" intercept="-4.92"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.028 0.035" numOctaves="2" seed="53" result="weightNoise"/>
+      <feColorMatrix in="weightNoise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="weightAlpha"/>
+      <feComposite in="m2" in2="weightAlpha" operator="arithmetic" k1="0" k2="1" k3="0.24" k4="0" result="weighted"/>
+      <feComponentTransfer in="weighted">
+        <feFuncA type="linear" slope="11" intercept="-6.24"/>
       </feComponentTransfer>
     </filter>
     <filter id="printed-ink-fine" x="-4%" y="-15%" width="108%" height="130%" color-interpolation-filters="sRGB">
-      <feGaussianBlur in="SourceGraphic" stdDeviation="0.18" result="spread"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="0.20" result="spread"/>
       <feTurbulence type="fractalNoise" baseFrequency="0.07 0.07" numOctaves="2" seed="17" result="macro"/>
       <feDisplacementMap in="spread" in2="macro" scale="0.24" xChannelSelector="R" yChannelSelector="G" result="m1"/>
       <feTurbulence type="fractalNoise" baseFrequency="0.48 0.48" numOctaves="2" seed="31" result="micro"/>
       <feDisplacementMap in="m1" in2="micro" scale="0.20" xChannelSelector="R" yChannelSelector="G" result="m2"/>
-      <feComponentTransfer in="m2">
-        <feFuncA type="linear" slope="12" intercept="-5.5"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.04 0.05" numOctaves="2" seed="67" result="weightNoise"/>
+      <feColorMatrix in="weightNoise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="weightAlpha"/>
+      <feComposite in="m2" in2="weightAlpha" operator="arithmetic" k1="0" k2="1" k3="0.16" k4="0" result="weighted"/>
+      <feComponentTransfer in="weighted">
+        <feFuncA type="linear" slope="12" intercept="-6.46"/>
       </feComponentTransfer>
     </filter>
   </defs>`;
