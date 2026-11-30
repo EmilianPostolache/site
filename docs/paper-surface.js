@@ -9,12 +9,114 @@
   definitions.setAttribute('height', '0');
   definitions.setAttribute('aria-hidden', 'true');
   definitions.classList.add('print-definitions');
-  definitions.innerHTML = `<defs><filter id="printed-rule" x="-5%" y="-15%" width="110%" height="130%" color-interpolation-filters="sRGB">
-    <feTurbulence type="fractalNoise" baseFrequency="0.78 0.54" numOctaves="3" seed="17" result="rule-tooth"/>
-    <feDisplacementMap in="SourceGraphic" in2="rule-tooth" scale="0.32" xChannelSelector="R" yChannelSelector="G"/>
-  </filter></defs>`;
+  definitions.innerHTML = `<defs>
+    <filter id="printed-rule" x="-5%" y="-15%" width="110%" height="130%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78 0.54" numOctaves="3" seed="17" result="rule-tooth"/>
+      <feDisplacementMap in="SourceGraphic" in2="rule-tooth" scale="0.32" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="printed-ink-display" x="-4%" y="-14%" width="108%" height="128%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="0.48" result="spread"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.026 0.028" numOctaves="2" seed="7" result="macro"/>
+      <feDisplacementMap in="spread" in2="macro" scale="0.95" xChannelSelector="R" yChannelSelector="G" result="m1"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.24 0.24" numOctaves="2" seed="19" result="micro"/>
+      <feDisplacementMap in="m1" in2="micro" scale="0.38" xChannelSelector="R" yChannelSelector="G" result="m2"/>
+      <feColorMatrix in="macro" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1 0 0" result="weightAlpha"/>
+      <feComposite in="m2" in2="weightAlpha" operator="arithmetic" k1="0" k2="1" k3="0.24" k4="0" result="weighted"/>
+      <feComponentTransfer in="weighted">
+        <feFuncA type="linear" slope="3.8" intercept="-1.75"/>
+      </feComponentTransfer>
+    </filter>
+    <filter id="printed-ink-body" x="-3%" y="-12%" width="106%" height="124%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="0.26" result="spread"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.042 0.045" numOctaves="2" seed="11" result="macro"/>
+      <feDisplacementMap in="spread" in2="macro" scale="0.40" xChannelSelector="R" yChannelSelector="G" result="m1"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.34 0.34" numOctaves="2" seed="23" result="micro"/>
+      <feDisplacementMap in="m1" in2="micro" scale="0.18" xChannelSelector="R" yChannelSelector="G" result="m2"/>
+      <feColorMatrix in="macro" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1 0 0" result="weightAlpha"/>
+      <feComposite in="m2" in2="weightAlpha" operator="arithmetic" k1="0" k2="1" k3="0.20" k4="0" result="weighted"/>
+      <feComponentTransfer in="weighted">
+        <feFuncA type="linear" slope="3.4" intercept="-1.48"/>
+      </feComponentTransfer>
+    </filter>
+    <filter id="printed-ink-fine" x="-4%" y="-15%" width="108%" height="130%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="0.16" result="spread"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.06 0.065" numOctaves="1" seed="17" result="macro"/>
+      <feDisplacementMap in="spread" in2="macro" scale="0.18" xChannelSelector="R" yChannelSelector="G" result="m1"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.38 0.38" numOctaves="1" seed="31" result="micro"/>
+      <feDisplacementMap in="m1" in2="micro" scale="0.09" xChannelSelector="R" yChannelSelector="G" result="m2"/>
+      <feColorMatrix in="macro" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1 0 0" result="weightAlpha"/>
+      <feComposite in="m2" in2="weightAlpha" operator="arithmetic" k1="0" k2="1" k3="0.14" k4="0" result="weighted"/>
+      <feComponentTransfer in="weighted">
+        <feFuncA type="linear" slope="3.0" intercept="-1.18"/>
+      </feComponentTransfer>
+    </filter>
+    <filter id="printed-ink-display-soft" x="-4%" y="-14%" width="108%" height="128%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="0.30" result="spread"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.028 0.030" numOctaves="2" seed="7" result="macro"/>
+      <feDisplacementMap in="spread" in2="macro" scale="0.52" xChannelSelector="R" yChannelSelector="G" result="m1"/>
+      <feColorMatrix in="macro" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1 0 0" result="weightAlpha"/>
+      <feComposite in="m1" in2="weightAlpha" operator="arithmetic" k1="0" k2="1" k3="0.18" k4="0" result="weighted"/>
+      <feComponentTransfer in="weighted">
+        <feFuncA type="linear" slope="2.6" intercept="-1.00"/>
+      </feComponentTransfer>
+    </filter>
+    <filter id="printed-ink-body-soft" x="-3%" y="-12%" width="106%" height="124%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="0.18" result="spread"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.045 0.048" numOctaves="1" seed="11" result="macro"/>
+      <feDisplacementMap in="spread" in2="macro" scale="0.18" xChannelSelector="R" yChannelSelector="G" result="m1"/>
+      <feColorMatrix in="macro" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1 0 0" result="weightAlpha"/>
+      <feComposite in="m1" in2="weightAlpha" operator="arithmetic" k1="0" k2="1" k3="0.14" k4="0" result="weighted"/>
+      <feComponentTransfer in="weighted">
+        <feFuncA type="linear" slope="2.2" intercept="-0.74"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>`;
   document.body.prepend(definitions);
   root.classList.add('print-finish');
+
+  // Render selection highlights on a separate overlay so native ::selection
+  // never enters SourceGraphic (keeps the ink shader active and sharp while selecting).
+  const selLayer = document.createElement('div');
+  selLayer.className = 'ink-selection-layer';
+  selLayer.setAttribute('aria-hidden', 'true');
+  document.body.append(selLayer);
+  let selFrame = 0;
+  function renderSelection() {
+    selFrame = 0;
+    selLayer.textContent = '';
+    const sel = window.getSelection?.();
+    if (!sel || sel.isCollapsed || !sel.rangeCount) return;
+    // Measure relative to the overlay itself so collapsed body margins (e.g. .site-header margin-top)
+    // never shift the highlight vertically below the text.
+    const origin = selLayer.getBoundingClientRect();
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < sel.rangeCount; i++) {
+      for (const r of sel.getRangeAt(i).getClientRects()) {
+        if (r.width < 0.5 || r.height < 0.5) continue;
+        const box = document.createElement('span');
+        box.className = 'ink-selection-rect';
+        box.style.left = `${r.left - origin.left}px`;
+        box.style.top = `${r.top - origin.top}px`;
+        box.style.width = `${r.width}px`;
+        box.style.height = `${r.height}px`;
+        frag.append(box);
+      }
+    }
+    selLayer.append(frag);
+  }
+  function scheduleSelection() {
+    if (!selFrame) selFrame = requestAnimationFrame(renderSelection);
+  }
+  document.addEventListener('selectionchange', scheduleSelection);
+  window.addEventListener('resize', scheduleSelection, { passive: true });
+  // Upgrade to full-detail ink filters when pinch-zoomed on mobile/small viewports.
+  if (window.visualViewport) {
+    const syncZoomTier = () => {
+      root.classList.toggle('ink-zoomed', window.visualViewport.scale >= 1.45);
+    };
+    window.visualViewport.addEventListener('resize', syncZoomTier, { passive: true });
+    syncZoomTier();
+  }
   const canvas = document.createElement('canvas');
   const surface = document.createElement('div');
   surface.className = 'paper-surface';
