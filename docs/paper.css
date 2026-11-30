@@ -243,9 +243,10 @@ body{position:relative;isolation:isolate;background-image:radial-gradient(ellips
  .print-finish :is(.site-header nav a,.research-focus,.current-role>span,.section-heading>.text-link,.filters button,#research-count,.paper-year,.paper-content .authors,.paper-links a,.research-note,.experience-aside .small-label,.timeline-date,.education-list dd,.social-links a,.contact-links>.text-link,.site-footer){filter:url(#printed-ink-fine)}
  /* Keep native ::selection transparent so SourceGraphic stays pure ink; paint highlight in overlay. */
  .print-finish ::selection{background:transparent;color:inherit}
- .ink-selection-layer{position:absolute;inset:0;pointer-events:none;z-index:50;overflow:hidden}
- .ink-selection-rect{position:absolute;background:rgba(134,61,61,.22);border-radius:1px}
- :root[data-theme="dark"] .ink-selection-rect{background:rgba(222,166,155,.28)}
+ .ink-selection-layer{position:absolute;inset:0;pointer-events:none;z-index:50;overflow:hidden;opacity:.22}
+ :root[data-theme="dark"] .ink-selection-layer{opacity:.28}
+ .ink-selection-rect{position:absolute;background:#863d3d;border-radius:1px}
+ :root[data-theme="dark"] .ink-selection-rect{background:#dea69b}
 }
 
 /* The trial serif omits the mathematical asterisk used for the affiliation. */
