@@ -237,24 +237,6 @@ body{position:relative;isolation:isolate;background-image:radial-gradient(ellips
  .print-finish :is(.oral-badge,.sample-player)::after{content:'';position:absolute;inset:-1px;z-index:-1;pointer-events:none;border-width:inherit;border-style:inherit;border-color:var(--line);filter:url(#printed-rule)}
  .print-finish .sample-player{background:transparent}
  .print-finish .sample-player::after{background:var(--wash)}
- /* Real-ink text shader: scoped to individual text blocks for crisp zoom. */
- .print-finish :is(.hero h1,h2,.email-link){filter:url(#printed-ink-display)}
- .print-finish :is(.document-subtitle,.abstract-title,.hero-intro,.section-lede,.paper-content h3,.paper-content>p:not(.authors),.experience-aside h3,.experience-aside p,.timeline-row h3,.timeline-row p,.earlier-experience summary,.about-copy>p,.about-details h3,.education-list dt,.service-list li,.contact-section p){filter:url(#printed-ink-body)}
- .print-finish :is(.site-header nav a,.research-focus,.current-role>span,.section-heading>.text-link,.filters button,#research-count,.paper-year,.paper-content .authors,.paper-links a,.research-note,.experience-aside .small-label,.timeline-date,.education-list dd,.social-links a,.contact-links>.text-link,.site-footer){filter:url(#printed-ink-fine)}
- /* Keep native ::selection transparent so SourceGraphic stays pure ink; paint highlight in overlay. */
- .print-finish ::selection{background:transparent;color:inherit}
- .ink-selection-layer{position:absolute;inset:0;pointer-events:none;z-index:50;overflow:hidden;opacity:.22}
- :root[data-theme="dark"] .ink-selection-layer{opacity:.28}
- .ink-selection-rect{position:absolute;background:#863d3d;border-radius:1px}
- :root[data-theme="dark"] .ink-selection-rect{background:#dea69b}
- .print-finish [data-printing]{filter:none!important}
-}
-@media screen and (forced-colors:none) and (max-width:720px),
-       screen and (forced-colors:none) and (pointer:coarse),
-       screen and (forced-colors:none) and (max-resolution:1.5dppx){
- .print-finish:not(.ink-zoomed) :is(.hero h1,h2,.email-link){filter:url(#printed-ink-display-soft)}
- .print-finish:not(.ink-zoomed) :is(.document-subtitle,.abstract-title,.hero-intro,.section-lede,.paper-content h3,.paper-content>p:not(.authors),.experience-aside h3,.experience-aside p,.timeline-row h3,.timeline-row p,.earlier-experience summary,.about-copy>p,.about-details h3,.education-list dt,.service-list li,.contact-section p){filter:url(#printed-ink-body-soft)}
- .print-finish:not(.ink-zoomed) :is(.site-header nav a,.research-focus,.current-role>span,.section-heading>.text-link,.filters button,#research-count,.paper-year,.paper-content .authors,.paper-links a,.research-note,.experience-aside .small-label,.timeline-date,.education-list dd,.social-links a,.contact-links>.text-link,.site-footer){filter:none}
 }
 
 /* The trial serif omits the mathematical asterisk used for the affiliation. */

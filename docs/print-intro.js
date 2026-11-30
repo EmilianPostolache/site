@@ -47,13 +47,9 @@
       frames.push({offset:(i+1)/lines.length, clipPath:mask(top,bottom,line.right+margin)});
     });
     const duration = Math.min(760, 220 + lines.length * 95);
-    element.setAttribute('data-printing', '');
     const motion = element.animate(frames, {duration,delay,fill:'backwards'});
     active.set(element,motion);
-    motion.onfinish = motion.oncancel = () => {
-      element.removeAttribute('data-printing');
-      active.delete(element);
-    };
+    motion.onfinish = motion.oncancel = () => active.delete(element);
   }
 
   const selector = 'main h1, main h2, main h3, main p, main dt, main dd, .timeline-date, .current-role > span, .service-list li';
@@ -67,10 +63,7 @@
 
   let observer;
   function finishPasses() {
-    for (const [el, motion] of active.entries()) {
-      el.removeAttribute('data-printing');
-      motion.cancel();
-    }
+    for (const motion of active.values()) motion.cancel();
     active.clear();
   }
   function revealAll() {
