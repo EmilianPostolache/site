@@ -52,7 +52,7 @@
     motion.onfinish = motion.oncancel = () => active.delete(element);
   }
 
-  const selector = 'main h1, main h2, main h3, main p, main dt, main dd, .timeline-date, .current-role > span, .service-list li';
+  const selector = 'main h1, main h2, main h3, main p, main dt, main dd, .timeline-date, .current-role > span, .research-focus .small-label, .service-list li';
   // On Brainwave this script runs in the head, before the body can paint.
   // Opacity preserves wrapping, layout measurements and the accessibility tree.
   const pendingStyle = document.createElement('style');
